@@ -8,6 +8,11 @@ mistakes, key moves, lessons, and notes. Data is stored in local JSON
 (`data/reviews.json` by default, overridable with `CHESS_REVIEW_DATA`) and can
 be exported to CSV. No engine, no game assets, no network, no accounts.
 
+Reviewed against the original goal: all requirements met (CLI, opening/mistakes/
+key moves/lessons fields, local JSON storage, CSV export, entry-logic tests,
+MIT LICENSE with exact copyright line, README crediting Asdale Dynamics, LLC,
+local-first, no game assets, no secrets).
+
 ## Files
 
 - `idea.md` — problem statement and build verdict (VERDICT: BUILD)
@@ -17,6 +22,7 @@ be exported to CSV. No engine, no game assets, no network, no accounts.
 - `chess_review/export.py` — CSV export
 - `chess_review/cli.py` — argparse CLI: add, list, show, export, delete
 - `tests/test_entry.py` — 11 tests covering entry logic, storage round-trip, CSV export
+- `tests/__init__.py` — test package marker
 - `pyproject.toml` — project metadata, `chess-review` console script, pytest config
 - `README.md` — usage with copy-paste commands, credits Asdale Dynamics, LLC
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
@@ -32,8 +38,8 @@ pip install -e .
 # add a review interactively
 chess-review add --interactive
 
-# or non-interactively
-chess-review add --white "Dylan" --black "Opponent" --opening "Italian Game" --result "1-0" --interactive
+# add a review without prompts (scripts)
+chess-review add --white "Dylan" --black "Opponent" --opening "Italian Game" --result "1-0"
 
 # list reviews
 chess-review list
@@ -57,10 +63,13 @@ CHESS_REVIEW_DATA=/path/to/reviews.json chess-review add --interactive
 ## Verification results
 
 - `python3 -m pytest` — 11 passed (offline, stdlib + pytest only)
-- `python3 -m unittest discover -s tests` — also works
+- `python3 -m unittest discover -s tests` — 11 ran, OK
 - `pip install -e .` in an isolated venv — succeeds; `chess-review --help` and `chess-review list` run correctly
 - CLI exercised end-to-end: add -> list -> show -> export CSV, all correct output
 - `python3 -m chess_review` module entry point works
+- No stubs, TODOs, or placeholders found
+- LICENSE copyright line exact: `Copyright (c) 2026 Asdale Dynamics, LLC`
+- README credits Asdale Dynamics, LLC
 
 ## Known gaps
 
