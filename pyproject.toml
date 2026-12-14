@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-review-cli"
+version = "1.0.0"
+description = "Local-first CLI for logging chess game reviews: opening, mistakes, key moves, lessons."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["chess", "cli", "json", "csv", "local-first"]
+
+[project.scripts]
+chess-review = "chess_review.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chess_review*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
